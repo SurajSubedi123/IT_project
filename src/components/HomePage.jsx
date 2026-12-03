@@ -1,6 +1,6 @@
 import React from 'react';
 
-export default function HomePage({ onNavigateToLogin, onNavigateToSignup }) {
+export default function HomePage({ user, scenarioCount, go }) {
   return (
     <div className="home-container">
       <div className="home-content">
@@ -21,22 +21,22 @@ export default function HomePage({ onNavigateToLogin, onNavigateToSignup }) {
             Investigate simulated faults on PCs, switches, routers, DNS and DHCP services. Type diagnostic commands, interpret outputs, record your actions and verify your solution.
           </p>
           <p className="banner-cta">
-            <span>New here? </span>
-            <button type="button" className="inline-link" onClick={onNavigateToSignup}>
-              Sign up to begin.
-            </button>
-            <span> Already have an account? </span>
-            <button type="button" className="inline-link" onClick={onNavigateToLogin}>
-              Log in to continue.
-            </button>
+            {user ? `Welcome, ${user.name}. ` : ''}
+            {scenarioCount} training scenarios are available.
           </p>
+          {!user && (
+            <div className="home-actions">
+              <button className="action-btn" onClick={() => go('login')}>Log In</button>
+              <button className="action-btn" onClick={() => go('signup')}>Sign Up</button>
+            </div>
+          )}
         </section>
 
         {/* How it works Card */}
         <section className="info-card">
           <h3 className="card-heading">How it works</h3>
           <p className="flow-text">
-            Log in or sign up <span className="arrow">→</span> Open your tickets or select a scenario <span className="arrow">→</span> Create a ticket <span className="arrow">→</span> Investigate <span className="arrow">→</span> Save or resolve.
+            Log in or sign up <span className="arrow">→</span> Select a scenario and create a ticket <span className="arrow">→</span> Investigate <span className="arrow">→</span> Save or resolve.
           </p>
           <p className="card-description">
             The simulator uses predefined component states. Results change only when the appropriate simulated conditions or device configuration change.
@@ -54,7 +54,6 @@ export default function HomePage({ onNavigateToLogin, onNavigateToSignup }) {
           </p>
         </section>
 
-        {/* Before you begin Card */}
         <section className="info-card">
           <h3 className="card-heading">Before you begin</h3>
           <p className="card-description">
@@ -62,27 +61,14 @@ export default function HomePage({ onNavigateToLogin, onNavigateToSignup }) {
           </p>
         </section>
 
-        {/* Bottom Action Buttons */}
         <div className="home-actions">
-          <button 
-            type="button" 
-            className="action-btn"
-            onClick={onNavigateToLogin}
-          >
-            Log In
-          </button>
-          <button 
-            type="button" 
-            className="action-btn"
-            onClick={onNavigateToSignup}
-          >
-            Sign Up
-          </button>
-          <button 
-            type="button" 
-            className="action-btn"
-            onClick={() => alert('Networking Basics tutorial module selected!')}
-          >
+          {user && (
+            <>
+              <button className="action-btn" onClick={() => go('tickets')}>My Tickets</button>
+              <button className="action-btn" onClick={() => go('scenarios')}>Select Scenario</button>
+            </>
+          )}
+          <button className="action-btn" onClick={() => go('devices')}>
             Networking Basics
           </button>
         </div>
@@ -150,21 +136,6 @@ export default function HomePage({ onNavigateToLogin, onNavigateToSignup }) {
           font-size: 14px;
           color: #1e293b;
           font-weight: 500;
-        }
-
-        .inline-link {
-          background: none;
-          border: none;
-          color: #2563eb;
-          font-weight: 600;
-          cursor: pointer;
-          padding: 0;
-          font-size: 14px;
-          text-decoration: none;
-        }
-
-        .inline-link:hover {
-          text-decoration: underline;
         }
 
         /* Generic Info Cards */
